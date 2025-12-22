@@ -50,7 +50,7 @@ class ProductListFragment : Fragment() {
                 val products = RetrofitService.api.getAllProducts()
                 adapter.submitList(products)
             }catch (e: Exception){
-                Toast.makeText(requireContext(), "Error: ${e.message}", DisplayContext.LENGTH_SHORT)
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             } finally {
                 _binding?.progressBar?.isVisible = false
             }

@@ -8,18 +8,24 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.firstapplication.data.api.RetrofitService
 import com.example.firstapplication.databinding.FragmentProductListBinding
 import com.example.firstapplication.ui.adapters.ProductAdapter
+import com.example.firstapplication.ui.fragments.models.UiState
+import com.example.firstapplication.ui.fragments.product.ListViewModel
 import kotlinx.coroutines.launch
 
 
 class ProductListFragment : Fragment() {
     private var _binding: FragmentProductListBinding? = null
     private val binding get() = _binding!!
+
+    private val viewModel: ListViewModel by viewModels()
 
     private val adapter = ProductAdapter { product ->
         val action = ProductListFragmentDirections
@@ -36,24 +42,40 @@ class ProductListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupRecycler()
-        loadProducts()
+        observeState()
     }
 
     private fun setupRecycler(){
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
     }
-    private  fun loadProducts(){
-        binding.progressBar.isVisible = true
+
+    private fun observeState(){
         viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val products = RetrofitService.api.getAllProducts()
-                adapter.submitList(products)
-            }catch (e: Exception){
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-            } finally {
-                _binding?.progressBar?.isVisible = false
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED){
+                viewModel.state.collect { state ->
+                    when (state){
+                        is UiState.Loading -> {
+                            binding.progressBar.isVisible = true
+                            binding.recyclerView.isVisible = false
+                        }
+
+                        is UiState.Success -> {
+                            binding.progressBar.isVisible = false
+                            binding.recyclerView.isVisible = true
+                            adapter.submitList(state.data)
+                        }
+
+                        is UiState.Error -> {
+                            binding.progressBar.isVisible = false
+                            binding.recyclerView.isVisible = false
+                            Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
+
+                        }
+                    }
+                }
             }
+
         }
     }
 

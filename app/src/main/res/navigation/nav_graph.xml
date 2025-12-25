@@ -16,7 +16,7 @@
     </fragment>
     <fragment
         android:id="@+id/productDetailFragment"
-        android:name="com.example.firstapplication.ProductDetailFragment"
+        android:name="com.example.firstapplication.ui.fragments.ProductDetailFragment"
         android:label="fragment_product_detail"
         tools:layout="@layout/fragment_product_detail">
         <argument

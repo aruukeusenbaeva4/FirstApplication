@@ -1,6 +1,5 @@
 package com.example.firstapplication.ui.fragments
 
-import android.icu.text.DisplayContext
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -16,16 +15,17 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.firstapplication.databinding.FragmentProductListBinding
 import com.example.firstapplication.ui.adapters.ProductAdapter
-import com.example.firstapplication.ui.fragments.models.UiState
+import com.example.firstapplication.ui.models.UiState
 import com.example.firstapplication.ui.fragments.product.ListViewModel
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class ProductListFragment : Fragment() {
     private var _binding: FragmentProductListBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: ListViewModel by viewModels()
+    private val viewModel: ListViewModel by viewModel()
 
     private val adapter = ProductAdapter { product ->
         val action = ProductListFragmentDirections

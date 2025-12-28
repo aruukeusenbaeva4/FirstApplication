@@ -1,11 +1,11 @@
-package com.example.firstapplication.data.model
+package com.example.firstapplication.data.models
 
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class Rating(
+data class RatingDto(
     @SerialName("count")
     val count: Int?,
     @SerialName("rate")

@@ -27,6 +27,6 @@ class MainActivity : AppCompatActivity() {
             findNavController(R.id.nav_host_fragment)
                 .navigate(R.id.productCartFragment)
         }
-
     }
 }
+//тот же код, но для 8 домашки

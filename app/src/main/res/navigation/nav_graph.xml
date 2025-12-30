@@ -22,5 +22,13 @@
         <argument
             android:name="productId"
             app:argType="integer"/>
+        <action
+            android:id="@+id/action_productDetailFragment_to_productCartFragment"
+            app:destination="@id/productCartFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/productCartFragment"
+        android:name="com.example.firstapplication.ui.fragments.cart.ProductCartFragment"
+        android:label="fragment_product_cart"
+        tools:layout="@layout/fragment_product_cart" />
 </navigation>

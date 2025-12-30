@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.view.isVisible
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -27,11 +26,18 @@ class ProductListFragment : Fragment() {
 
     private val viewModel: ListViewModel by viewModel()
 
-    private val adapter = ProductAdapter { product ->
-        val action = ProductListFragmentDirections
-            .actionProductListFragmentToProductDetailFragment(product.id)
-        findNavController().navigate(action)
-    }
+    private val productAdapter = ProductAdapter(
+        onClick = {product ->
+            val action =
+                ProductListFragmentDirections
+                    .actionProductListFragmentToProductDetailFragment(product.id)
+            findNavController().navigate(action)
+    },
+        onBuyClick = {product ->
+            viewModel.addToCart(product)
+            Toast.makeText(requireContext(), "Added!", Toast.LENGTH_SHORT).show()
+        }
+    )
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -47,7 +53,7 @@ class ProductListFragment : Fragment() {
 
     private fun setupRecycler(){
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        binding.recyclerView.adapter = adapter
+        binding.recyclerView.adapter = productAdapter
     }
 
     private fun observeState(){
@@ -63,7 +69,7 @@ class ProductListFragment : Fragment() {
                         is UiState.Success -> {
                             binding.progressBar.isVisible = false
                             binding.recyclerView.isVisible = true
-                            adapter.submitList(state.data)
+                            productAdapter.submitList(state.data)
                         }
 
                         is UiState.Error -> {

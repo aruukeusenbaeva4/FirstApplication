@@ -6,7 +6,6 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil3.load
-import coil3.request.crossfade
 import com.example.firstapplication.databinding.ItemCartBinding
 import com.example.firstapplication.domain.models.CartItem
 
@@ -39,7 +38,7 @@ class CartAdapter: ListAdapter<CartItem, CartAdapter.CartViewHolder> (CartDiffUt
     }
 
 
-    override fun onBindViewHolder(holder: CartAdapter.CartViewHolder, position: Int) {
+    override fun onBindViewHolder(holder:CartViewHolder, position: Int) {
             holder.onBind(getItem(position))
     }
 
@@ -48,14 +47,10 @@ class CartAdapter: ListAdapter<CartItem, CartAdapter.CartViewHolder> (CartDiffUt
     ): RecyclerView.ViewHolder(binding.root){
         fun onBind(cart: CartItem){
             with(binding){
-                tvImage.load(cart.product.image){
-                    crossfade(true)
-                }
-
                 tvTitle.text = cart.product.title
-                tvPrice.text = cart.product.price.toString()
-
-                tvNumber.text = "x${cart.quantity}"
+                tvPrice.text = "${cart.product.price}$"
+                tvQuantity.text = "x${cart.quantity}"
+                ivProduct.load(cart.product.image)
             }
         }
     }

@@ -1,5 +1,4 @@
 package com.example.firstapplication.ui.adapters
-
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -11,7 +10,8 @@ import com.example.firstapplication.databinding.ItemProductBinding
 import com.example.firstapplication.domain.models.Product
 
 class ProductAdapter(
-    private val onClick: (Product) -> Unit
+    private val onClick: (Product) -> Unit,
+    private val onBuyClick: (Product) -> Unit
 ): ListAdapter<Product, ProductAdapter.ProductViewHolder>(ProductDiffUtilCallback()) {
     class ProductDiffUtilCallback : DiffUtil.ItemCallback<Product>() {
         override fun areItemsTheSame(
@@ -60,6 +60,9 @@ class ProductAdapter(
 
                 root.setOnClickListener {
                     onClick(product)
+                }
+                btnBuy.setOnClickListener{
+                    onBuyClick(product)
                 }
             }
         }

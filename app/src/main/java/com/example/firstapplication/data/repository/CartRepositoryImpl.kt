@@ -19,14 +19,15 @@ class CartRepositoryImpl(
     override suspend fun addToCart(product: Product) {
         _cartItems.update{ currentList ->
             val existing = currentList.find {it.product.id ==product.id }
-            if(existing != null) {
+            val newList = if(existing != null) {
                 currentList.map{ item ->
-                    if (item.product.id == product.id) item.copy(quantity = item.quantity + 1)
+                    if (item.product.id == product.id) item.copy(quantity = item.quantity)
                     else item
                 }
             }else {
                 currentList + CartItem(product, quantity = 1)
             }
+            newList
         }
     }
 
@@ -41,7 +42,7 @@ class CartRepositoryImpl(
             }
 
             val resp = api.checkout(CartRequestDto(products = items))
-            Result.success("Заказ ${resp.id} успешно оформлен")
+            Result.success("Order ${resp.id} placed successfully")
 
         }catch (e: Exception) {
             Result.failure(e)

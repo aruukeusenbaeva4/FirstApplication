@@ -7,9 +7,12 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import coil3.load
 import com.example.firstapplication.databinding.FragmentProductDetailBinding
+import com.example.firstapplication.ui.adapters.ProductAdapter
+import com.example.firstapplication.ui.fragments.cart.CartViewModel
 import com.example.firstapplication.ui.models.UiState
 import com.example.firstapplication.ui.fragments.product.ProductDetailViewModel
 import kotlinx.coroutines.launch
@@ -21,7 +24,7 @@ class ProductDetailFragment : Fragment() {
     private val binding get() = _binding!!
     private val args: ProductDetailFragmentArgs by navArgs()
     private val viewModel: ProductDetailViewModel by viewModel()
-
+    private val cartViewModel: CartViewModel by viewModel()
 
 
     override fun onCreateView(
@@ -36,6 +39,9 @@ class ProductDetailFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         viewModel.loadProductById(args.productId)
+
+
+
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.state.collect { state ->
@@ -54,9 +60,12 @@ class ProductDetailFragment : Fragment() {
                         binding.tvPrice.text = "${product.price}"
                         binding.ivProduct.load(product.image)
                         binding.tvCategory.text = product.category
-
                         binding.ratingBar.rating = rate.toFloat()
                         binding.progressBarDetail.isVisible = false
+                        binding.btnBuy.setOnClickListener {
+                            cartViewModel.addToCart(product)
+                            Toast.makeText(requireContext(), "Added!", Toast.LENGTH_SHORT).show()
+                        }
                     }
                     is UiState.Error -> {
                         binding.progressBarDetail.isVisible = false

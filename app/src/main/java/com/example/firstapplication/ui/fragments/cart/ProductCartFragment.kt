@@ -34,14 +34,24 @@ class ProductCartFragment: Fragment(){
 
         setupRecycler()
         observeData()
-
-        binding.btnCheckout.setOnClickListener{
-            viewModel.checkout()
-        }
+        checkout()
+        clearCart()
     }
     private fun setupRecycler (){
         binding.rvCart.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCart.adapter = adapter
+    }
+
+    private fun checkout(){
+        binding.btnCheckout.setOnClickListener {
+            viewModel.checkout()
+        }
+    }
+
+    private fun clearCart(){
+        binding.btnClearCart.setOnClickListener {
+            viewModel.clearCart()
+        }
     }
     private fun observeData(){
         viewLifecycleOwner.lifecycleScope.launch {

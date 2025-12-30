@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 data class CartRequestDto(
     @SerialName("userId") val userId: Int = 1,
-    @SerialName("date") val date: String = "2025-12-09",
+    @SerialName("date") val date: String = "2025-12-31",
     @SerialName("products") val products: List<CartProductDto>
 )
 
